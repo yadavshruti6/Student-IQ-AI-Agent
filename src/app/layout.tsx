@@ -1,6 +1,10 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
+export const metadata = {
+    title: "StudentIQ — AI Study Assistant",
+    description: "StudentIQ is an AI-powered academic assistant for college students — doubt solving, revision notes, quizzes and study planning.",
+};
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
