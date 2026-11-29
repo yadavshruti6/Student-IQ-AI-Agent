@@ -13,7 +13,7 @@ import {
 } from "@/components/tambo/thread-content";
 import { components, tools } from "@/lib/tambo";
 import { TamboProvider } from "@tambo-ai/react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { SettingsPanel } from "./components/settings-panel";
 
@@ -28,11 +28,21 @@ export default function InteractablesPage() {
       tamboUrl={process.env.NEXT_PUBLIC_TAMBO_URL}
     >
       <div className="flex h-screen bg-gray-50">
-        {/* Chat Sidebar */}
+        {/* Mobile backdrop — closes the chat drawer on tap */}
+        {isChatOpen && (
+          <button
+            type="button"
+            aria-label="Close chat panel"
+            onClick={() => setIsChatOpen(false)}
+            className="fixed inset-0 z-30 bg-black/40 md:hidden"
+          />
+        )}
+
+        {/* Chat Sidebar — overlay drawer on mobile, in-flow column on md+ */}
         <div
-          className={`${
-            isChatOpen ? "w-80" : "w-0"
-          } border-r border-gray-200 bg-white transition-all duration-300 flex flex-col relative`}
+          className={`relative fixed inset-y-0 left-0 z-40 flex w-[85vw] max-w-80 flex-col border-r border-gray-200 bg-white shadow-xl transition-transform duration-300 md:static md:z-auto md:shadow-none ${
+            isChatOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+          } ${isChatOpen ? "md:w-80" : "md:w-0 md:overflow-hidden md:border-r-0"}`}
         >
           {isChatOpen && (
             <>
@@ -73,11 +83,24 @@ export default function InteractablesPage() {
         </div>
 
         {/* Main Content */}
-        <div className="flex-1 overflow-auto">
-          <div className="p-8">
+        <div className="min-w-0 flex-1 overflow-auto">
+          <div className="p-4 md:p-8">
             <SettingsPanel />
           </div>
         </div>
+
+        {/* Mobile-only button to reopen the chat drawer (the in-drawer
+            toggle slides off-screen with the drawer when it is closed) */}
+        {!isChatOpen && (
+          <button
+            type="button"
+            onClick={() => setIsChatOpen(true)}
+            className="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-gray-900 shadow-lg ring-1 ring-gray-200 md:hidden"
+          >
+            <MessageSquare className="h-4 w-4" />
+            Chat
+          </button>
+        )}
       </div>
     </TamboProvider>
   );
