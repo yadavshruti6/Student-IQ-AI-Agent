@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50 p-8 flex flex-col items-center">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-8 flex flex-col items-center">
       <main className="max-w-3xl w-full space-y-10">
 
         {/* HERO SECTION */}
@@ -38,7 +38,7 @@ export default function Home() {
         </div>
 
         {/* LAUNCH BUTTON */}
-        <div className="bg-white px-8 py-6 rounded-xl shadow-sm text-center">
+        <div className="bg-white px-4 py-6 sm:px-8 rounded-xl shadow-sm text-center">
           <h2 className="text-xl font-semibold mb-4">Start Using StudentIQ</h2>
           <ApiKeyCheck>
             <a
