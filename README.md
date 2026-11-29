@@ -1,223 +1,103 @@
-
 # StudentIQ — AI Study Assistant
 
-**StudentIQ** is an AI-powered academic assistant designed to help college students 
-* 💡 Understand concepts clearly
-* 📝 Generate revision notes
-* ❓ Practice quizzes
-* 📅 Plan study schedules
+**StudentIQ** is an AI-powered academic assistant for college students. It helps with:
 
-All via **natural conversation**!
+- 💡 Understanding concepts clearly
+- 📝 Generating revision notes
+- ❓ Practising quizzes
+- 📅 Planning study schedules
 
+All through natural conversation, using the [Tambo AI](https://docs.tambo.co) React SDK. It covers subjects like DSA, DBMS, Operating Systems, Computer Networks, and Web Development.
 
-It supports subjects like **DSA, DBMS, Operating Systems, Computer Networks, and Web Development**, offering instant guidance in simple, step-by-step explanations.
+Example queries:
 
----
+- "Explain Operating System deadlock in simple words"
+- "Make revision notes for DBMS normalization"
+- "Create a quiz on Computer Networks"
+- "Plan my study schedule for 5 days (OS, DBMS, CN)"
 
-## 🎯 Features
+## 🌐 Live Demo
 
-* **Doubt Solver:** Ask questions and get simple, step-by-step answers
-* **Revision Notes:** Quickly summarize topics for exams
-* **Quiz Generator:** Automatically generate quizzes to test knowledge
-* **Study Planner:** Personalized timetable based on subjects & available time
+https://studentiq-agent.vercel.app/
 
-**Example Queries:**
+## Tech Stack
 
-* "Explain Operating System deadlock in simple words"
-* "Make revision notes for DBMS normalization"
-* "Create a quiz on Computer Networks"
-* "Plan my study schedule for 5 days (OS, DBMS, CN)"
+- Next.js (App Router), React, TypeScript
+- Tailwind CSS, Radix UI, Framer Motion
+- Tambo AI (`@tambo-ai/react`) for the AI chat and tools
 
----
+## 🚀 Quick Start
 
-## 🚀 Quick Start Guide
-
-Follow these steps to get the project running locally on your machine.
-
-### 1️⃣ Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/vaishnavi-parodkar/studentiqAgent.git
-cd studentiqAgent
+git clone https://github.com/yadavshruti6/Student-IQ-AI-Agent.git
+cd Student-IQ-AI-Agent
 ```
 
-### 2️⃣ Install Dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
-npm install @tambo-ai/react
 ```
 
-> This installs all necessary packages for Next.js and Tambo AI integration.
+### 3. Add your Tambo API key
 
-### 3️⃣ Initialize Tambo
-
-```bash
-npx tambo init
-```
-
-> Initializes the Tambo project locally.
-
-### 4️⃣ Add Your Tambo API Key
-
-1. Rename or create `.env.local` in the root of your project:
-
-```bash
-mv example.env.local .env.local   # If an example exists
-```
-
-2. Add your **Tambo API key**:
+Create `.env.local` in the project root (see `example.env.local`):
 
 ```env
 NEXT_PUBLIC_TAMBO_API_KEY=your_tambo_api_key_here
 ```
 
-> Get a free API key.
-> **Important:** Never commit `.env.local` to GitHub - it’s already in `.gitignore`.
+Get a key from [Tambo](https://docs.tambo.co). Never commit `.env.local` — it is in `.gitignore`.
 
-### 5️⃣ Run the Project Locally
+### 4. Run locally
 
 ```bash
 npm run dev
 ```
 
-Open your browser and go to [http://localhost:3000](http://localhost:3000). You should see the **StudentIQ landing page**.
+Open http://localhost:3000.
 
----
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
 ## 🗂️ Project Structure
-```bash
-STUDENTIQAGENT/
-├── .codesandbox/          # Codesandbox configuration files
-├── .next/                 # Next.js build output (auto-generated)
-├── node_modules/          # Project dependencies
-├── public/                # Static assets accessible by the browser
+
+```text
+Student-IQ-AI-Agent/
 ├── src/
-│   ├── app/               # Next.js App Router directory
-│   │   ├── chat/          # Chat-related routes and logic
-│   │   ├── interactables/ # Interactive UI routes/components
-│   │   ├── favicon.ico    # Application favicon
-│   │   ├── globals.css    # Global CSS styles
-│   │   ├── layout.tsx     # Root layout component
-│   │   ├── page.tsx       # Main landing page
-│   │   └── providers.tsx  # Global context providers
-│   ├── components/        # Reusable UI components
-│   │   ├── tambo/         # Tambo-specific components
-│   │   ├── ui/            # Shared UI primitives
-│   │   ├── ApiKeyCheck.tsx # API key validation component
-│   │   └── TamboChat.tsx  # Chat interface component
-│   ├── lib/               # Utility functions and helpers
-│   └── services/          # External service and API integrations
-├── .env.local             # Environment variables (local)
-├── .gitignore             # Files and folders ignored by Git
-├── .hintrc                # Linting configuration
-├── CLAUDE.md              # AI/LLM usage documentation
-├── eslint.config.mjs      # ESLint configuration
-├── example.env.local      # Sample environment variable file
-├── next-env.d.ts          # Next.js TypeScript declarations
-├── next.config.ts         # Next.js configuration
-├── package-lock.json      # Dependency lock file
-├── package.json           # Project metadata and scripts
-├── postcss.config.mjs     # PostCSS configuration
-├── README.md              # Project documentation
-├── tailwind.config.ts     # Tailwind CSS configuration
-└── tsconfig.json          # TypeScript configuration
+│   ├── app/            # Next.js App Router (landing page, chat, interactables)
+│   ├── components/     # TamboChat, ApiKeyCheck, tambo + ui components
+│   ├── lib/            # tambo.ts (registered components and tools)
+│   └── services/       # External service integrations
+├── public/
+├── example.env.local   # Sample environment variables
+├── package.json
+└── README.md
 ```
----
 
-
-## 🌐 Live Demo
-
-Link: https://studentiq-agent.vercel.app/
-
----
-
-## 🖼️ Screenshots
-### Landing Page
-<img width="1918" height="990" alt="image" src="https://github.com/user-attachments/assets/8574c2e3-e457-40c0-b9f2-abd05791466a" />
-
-### Main Page
-<img width="1910" height="1042" alt="image" src="https://github.com/user-attachments/assets/5663d57c-30b9-43f4-837d-ce9921960b86" />
-
-
----
 ## ⚙️ How It Works
 
-* **TamboProvider:** Wraps the app to provide AI functionality.
-* **Components:** Registered in `src/lib/tambo.ts` (e.g., Graph, DataCard).
-* **Tools:** Registered in `src/lib/tambo.ts` (e.g., countryPopulation, globalPopulation).
-
-Example usage of `TamboProvider`:
-
-```tsx
-<TamboProvider apiKey={process.env.NEXT_PUBLIC_TAMBO_API_KEY!}>
-  {children}
-</TamboProvider>
-```
-
-> AI can now access the tools and components you registered.
-
----
-
-## 🔧 Recommended Commands
-
-```bash
-# Install dependencies
-npm install
-
-# Initialize Tambo
-npx tambo init
-
-# Run locally
-npm run dev
-```
-
----
+- `TamboProvider` (in `src/app/providers.tsx`) wraps the app and provides AI functionality.
+- Components and tools are registered in `src/lib/tambo.ts`.
+- The chat UI lives in `src/components/TamboChat.tsx`.
 
 ## 🌐 Deployment on Vercel
 
-1. Push your repository to GitHub.
+1. Push the repository to GitHub.
 2. Connect the repo to [Vercel](https://vercel.com/).
-3. Add your environment variable in Vercel:
-
-```
-NEXT_PUBLIC_TAMBO_API_KEY = your_tambo_api_key_here
-```
-
-4. Deploy the app. ✅
-
-> Your API key stays secure — it is **never exposed** in the GitHub repository.
-
----
-## 📖 Useful Links
-
-* [Tambo Documentation](https://docs.tambo.co)
-* [Next.js Docs](https://nextjs.org/docs)
-
-
----
+3. Add the environment variable `NEXT_PUBLIC_TAMBO_API_KEY` in Vercel.
+4. Deploy.
 
 ## 🛡️ Security Notes
 
-* `.env.local` is included in `.gitignore` to prevent API key leaks.
-* Never hardcode API keys directly in your source files.
-
----
+- `.env.local` is in `.gitignore` to prevent API key leaks.
+- Never hardcode API keys in source files.
 
 ## 📬 Contact
 
-For any queries or collaborations, feel free to connect:
+**Shruti Yadav** — B.Tech ECE, IIIT Kota (2027)
 
-**Vaishnavi Parodkar**  
-📧 Email: vaishnaviparodkar@gmail.com
-🔗 GitHub: [@vaishnavi-parodkar](https://github.com/vaishnavi-parodkar)
-
-
-
-
-
-
-
-
-
-
+- GitHub: https://github.com/yadavshruti6
+- LinkedIn: https://www.linkedin.com/in/shruti-yadav-57108a2a3/
+- Email: shrutiyadav7861@gmail.com
